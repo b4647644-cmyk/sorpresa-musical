@@ -1,0 +1,75 @@
+Warning: fs was declared with const; use let for reassignable variables.
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e5b">
+<title>La sorpresa musical ♥</title>
+<style>
+:root{--navy:#173e5b;--gold:#e4b94f;--paper:#fff8e9;--ink:#28485b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--paper);background:linear-gradient(#071c2a77,#071c2acc),url('imagenes/fondo-one-piece.png') center/cover fixed}
+main{width:min(100% - 28px,760px);margin:auto;padding:34px 0 48px}
+header{text-align:center}
+.eyebrow{font:600 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;color:#ffe3a0}
+.title-row{display:flex;justify-content:center;align-items:center;gap:clamp(8px,3vw,24px);margin:10px auto}
+.title-row img{width:clamp(52px,12vw,96px);height:clamp(58px,13vw,108px);object-fit:contain;filter:drop-shadow(0 4px 8px #0008)}
+.title-row img.ship{width:clamp(68px,15vw,125px)}
+h1{font-size:clamp(32px,7vw,58px);line-height:1.05;font-weight:400;margin:0;letter-spacing:-.03em}
+.lead{max-width:590px;margin:14px auto 26px;line-height:1.65;font-size:17px;color:#fff8e9}
+.card{background:rgba(255,248,233,.97);color:var(--ink);border:3px solid var(--gold);border-radius:22px;padding:clamp(20px,5vw,38px);text-align:center;box-shadow:0 22px 60px #06131cb0}
+.poster{width:112px;height:142px;object-fit:cover;object-position:top;border:3px solid var(--gold);border-radius:8px;box-shadow:0 5px 14px #18303c44}
+h2{font-size:30px;font-weight:400;color:var(--navy);margin:12px 0}
+.message{max-width:580px;margin:0 auto 20px;line-height:1.7;font-size:18px;color:#415c50}
+
+button{font:600 15px Arial,sans-serif;border:1px solid var(--gold);border-radius:999px;padding:13px 20px;background:var(--navy);color:var(--paper);box-shadow:0 4px 0 #c99b32;cursor:pointer}
+button:disabled{background:#7b898d;box-shadow:0 4px 0 #58696e;cursor:not-allowed;opacity:.9}
+footer{text-align:center;color:#ffe3a0;font:13px Arial,sans-serif;margin-top:22px}
+.reader{display:none;position:fixed;inset:0;z-index:5;background:#101820f2;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:14px}
+.reader.show{display:flex}
+.toolbar{width:min(900px,96vw);display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff8e9;font:14px Arial,sans-serif}
+.toolbar button{padding:9px 13px;font-size:14px}
+.shell{width:min(900px,96vw);aspect-ratio:4/3;overflow:hidden;border:3px solid var(--gold);border-radius:8px;background:white}
+iframe{display:block;width:900px;height:675px;border:0;transform:scale(var(--book-scale,1));transform-origin:top left}
+@media(max-width:520px){.toolbar{font-size:12px}.toolbar button{padding:8px 10px}.poster{width:92px;height:116px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Una aventura guardada para ti</div>
+  <div class="title-row"><img src="imagenes/emblema.png" alt="Emblema pirata"><h1>La sorpresa<br>musical <span style="color:#f3c67a">♥</span></h1><img class="ship" src="imagenes/barco.png" alt="Barco pirata"></div>
+  <p class="lead">Un pequeño espacio para nuestro libro de canciones. Esta sorpresa se abrirá el día que le toca.</p>
+</header>
+<section class="card" aria-label="Sorpresa musical del día 9">
+  <img class="poster" src="imagenes/nami.png" alt="Cartel de Nami de One Piece">
+  <h2>La música</h2>
+  <p class="message">La música es una gran forma de expresar mis sentimientos por ti. Con una canción puedo decirte mi amor o cuánto me encantas; por eso amo las canciones, porque así te expreso mi sentir.</p>
+  
+  <button id="openBook" type="button">🎵 Abrir el libro de canciones</button>
+</section>
+<footer>Una canción y un recuerdo para nosotros ♥</footer>
+</main>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Libro de canciones">
+  <div class="toolbar"><button id="closeReader" type="button">← Volver</button><span id="pageLabel">Página 1 de 11</span><span><button id="prev" type="button" aria-label="Página anterior">‹</button> <button id="next" type="button" aria-label="Página siguiente">›</button></span></div>
+  <div class="shell" id="shell"><iframe id="bookPage" title="Nuestras canciones" src="about:blank"></iframe></div>
+</div>
+<script>
+const openBook=document.getElementById('openBook');
+
+let pagina=0;
+const reader=document.getElementById('reader'),shell=document.getElementById('shell'),frame=document.getElementById('bookPage');
+function ajustar(){shell.style.setProperty('--book-scale',Math.min(shell.clientWidth/900,shell.clientHeight/675));}
+function mostrarPagina(){frame.src='libro-canciones/OEBPS/page'+String(pagina).padStart(3,'0')+'.xhtml';document.getElementById('pageLabel').textContent='Página '+(pagina+1)+' de 11';document.getElementById('prev').disabled=pagina===0;document.getElementById('next').disabled=pagina===10;}
+openBook.addEventListener('click',()=>{if(openBook.disabled)return;pagina=0;reader.classList.add('show');ajustar();mostrarPagina();});
+document.getElementById('prev').addEventListener('click',()=>{if(pagina>0){pagina--;mostrarPagina();}});
+document.getElementById('next').addEventListener('click',()=>{if(pagina<10){pagina++;mostrarPagina();}});
+document.getElementById('closeReader').addEventListener('click',()=>{reader.classList.remove('show');frame.src='about:blank';});
+window.addEventListener('resize',()=>{if(reader.classList.contains('show'))ajustar();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&reader.classList.contains('show')){reader.classList.remove('show');frame.src='about:blank';}});
+</script>
+</body>
+</html>
+
+
